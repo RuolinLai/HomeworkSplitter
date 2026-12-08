@@ -2,16 +2,37 @@
 
 Turn a textbook PDF or Word assignment into one page per question, write your answers by hand with a pen tablet, and export everything as a single PDF.
 
+**[Try it online](https://ruolinlai.github.io/HomeworkSplitter/)** · **[Download for Windows](https://github.com/RuolinLai/HomeworkSplitter/releases)**
+
 Everything runs locally on your computer. No account is needed and nothing is uploaded to the internet.
 
 The interface is available in **English and Chinese**. Use the `EN` / `中文` button in the top-right corner to switch. The first time, the app picks the language of your system.
 
 ## How it works
 
-1. **Upload** a PDF or Word file, and type the questions you were assigned.
-2. **Check the questions.** The app detects each question automatically. You can move, resize, split or delete the boxes if something is off.
-3. **Answer** each question by hand with a pen tablet.
-4. **Export** all answers as one PDF.
+### 1. Upload
+
+Choose a PDF or Word file and type the questions you were assigned, just as your teacher wrote them, for example `#1, 4ef, 6-9`.
+
+![Upload page: choose a file and enter the assigned questions](docs/screenshots/upload.png)
+
+### 2. Check the questions
+
+The app finds each question and draws a coloured box around it. Text shared by several questions, like a table, is detected as **shared material** (dashed box) and shown with each of those questions. A question that runs onto the next column or page is kept together, as with question 7 (1/2) here. If something is off, you can move, resize, split, merge or delete the boxes.
+
+![Checking the detected questions](docs/screenshots/segment.png)
+
+### 3. Answer by hand
+
+Each question gets its own sheet. Write on it with a pen tablet, using pens in several colours and sizes, a highlighter, an eraser and a lasso. The sidebar shows which questions are done, and your work is saved automatically.
+
+![Writing answers by hand](docs/screenshots/answer.png)
+
+### 4. Export
+
+All questions and your handwritten answers are combined into one PDF, with your name, subject and date at the top, ready to hand in.
+
+![The exported PDF](docs/screenshots/export.png)
 
 ## Requirements
 
