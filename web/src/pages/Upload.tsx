@@ -6,7 +6,7 @@ import { db, deleteAssignment } from '../store/db';
 import { fromDetection } from '../store/fromDetection';
 import { newId, useStore } from '../store/useStore';
 import type { Assignment } from '../types';
-import { convertWordToPdf, isDesktop } from '../platform';
+import { convertWordToPdf, isDesktop, isStaticSite } from '../platform';
 import { IconFile, IconUpload } from '../ui/icons';
 import { ALL_PART, parseParts, PartsInput, type PartText } from '../ui/PartsInput';
 import type { RangeSpec } from '../utils/range';
@@ -17,6 +17,8 @@ const WORD_RE = /\.(docx?|rtf)$/i;
 
 function friendlyError(e: unknown) {
   const msg = e instanceof Error ? e.message : String(e);
+  if (isStaticSite && /fake worker|dynamically imported module|Failed to fetch/i.test(msg))
+    return tr('网络连接出了问题，请刷新页面再试。', 'A network problem occurred. Please refresh the page and try again.');
   if (!isDesktop && /fake worker|dynamically imported module|Failed to fetch/i.test(msg))
     return tr('连接不到本地服务（可能是启动窗口被关掉了）。请双击 start.bat 重新启动，然后刷新这个页面。', "Can't reach the local server (the start window may have been closed). Double-click start.bat to restart it, then refresh this page.");
   return msg;
@@ -187,11 +189,18 @@ export function Upload() {
           ) : (
             <>
               <IconUpload size={28} />
-              <span>{tr('把课本 PDF 或 Word 文件拖到这里，或点击选择', 'Drop a textbook PDF or Word file here, or click to choose one')}</span>
-              <span className="small">{tr('支持扫描件（会自动识别文字）', 'Scanned files work too (text is recognised automatically)')}</span>
+              <span>
+                {isStaticSite
+                  ? tr('把课本 PDF 拖到这里，或点击选择', 'Drop a textbook PDF here, or click to choose one')
+                  : tr('把课本 PDF 或 Word 文件拖到这里，或点击选择', 'Drop a textbook PDF or Word file here, or click to choose one')}
+              </span>
+              <span className="small">
+                {tr('支持扫描件（会自动识别文字）', 'Scanned files work too (text is recognised automatically)')}
+                {isStaticSite && tr('。Word 文件请先另存为 PDF', '. Save Word files as PDF first')}
+              </span>
             </>
           )}
-          <input ref={inputRef} type="file" accept=".pdf,.doc,.docx,.rtf,application/pdf" hidden onChange={(e) => pick(e.target.files?.[0])} />
+          <input ref={inputRef} type="file" accept={isStaticSite ? '.pdf,application/pdf' : '.pdf,.doc,.docx,.rtf,application/pdf'} hidden onChange={(e) => pick(e.target.files?.[0])} />
         </div>
 
         <div className="form-grid">

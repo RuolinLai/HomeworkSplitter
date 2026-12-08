@@ -20,19 +20,24 @@ The interface is available in **English and Chinese**. Use the `EN` / `中文` b
 - A pen tablet such as a Wacom is recommended. Without one, you can turn on mouse drawing.
 - To upload Word files: Microsoft Word or LibreOffice. Without either, save the file as PDF in Word first.
 
-## Two ways to run it
+## Three ways to run it
 
-There is a **web version**, which runs in your browser, and a **desktop version**, which is a normal Windows app. Both use the same code and look the same.
+All three use the same code and look the same.
 
-| | Desktop version | Web version |
-|---|---|---|
-| Start | Desktop / Start-menu icon | Double-click `start.bat` |
-| Export PDF | "Save as" dialog, then buttons to open the PDF or show it in its folder | Downloaded to the browser's Downloads folder |
-| Word upload | Converted directly by the app | Needs the `start.bat` console window to stay open |
+| | Online version | Desktop version | Local web version |
+|---|---|---|---|
+| Start | Open <https://ruolinlai.github.io/HomeworkSplitter/> | Desktop / Start-menu icon | Double-click `start.bat` |
+| Install | Nothing | [Download from Releases](https://github.com/RuolinLai/HomeworkSplitter/releases) | Node.js 24+ |
+| Export PDF | Downloaded to the browser's Downloads folder | "Save as" dialog, then buttons to open the PDF or show it in its folder | Downloaded to the browser's Downloads folder |
+| Word upload | Not supported: save as PDF first | Converted directly by the app | Needs the `start.bat` console window to stay open |
 
-**Your homework is not shared between the two versions.** Each one keeps its own saved work, so pick one and stick with it.
+**Your homework is not shared between versions,** or between browsers and computers. Each one keeps its own saved work on that device, so pick one and stick with it.
 
-### Web version
+### Online version
+
+Open <https://ruolinlai.github.io/HomeworkSplitter/> in Chrome or Edge. Everything still runs on your own computer: your PDFs and handwriting are never uploaded.
+
+### Local web version
 
 Double-click `start.bat`. The first run installs dependencies and builds the app automatically. It then starts a local server at <http://localhost:5317> and opens your browser.
 
@@ -40,7 +45,7 @@ Keep the black console window open while you use the app. Closing it stops Word 
 
 ### Desktop version
 
-Run the installer at `src-tauri/target/release/bundle/nsis/Homework_0.1.0_x64-setup.exe`. Administrator rights are not needed. To build the installer yourself, see [Building the desktop version](#building-the-desktop-version).
+Download `HomeworkSplitter_<version>_x64-setup.exe` from [Releases](https://github.com/RuolinLai/HomeworkSplitter/releases) and run it. Administrator rights are not needed. Windows may warn that the installer is unsigned: click **More info → Run anyway**. To build the installer yourself, see [Building the desktop version](#building-the-desktop-version).
 
 ## Using the app
 
@@ -141,6 +146,10 @@ npm run desktop:dev     # dev mode with live reload
 ```
 
 The installer is written to `src-tauri/target/release/bundle/nsis/`.
+
+### Deploying the online version
+
+`.github/workflows/pages.yml` builds the app and publishes it to GitHub Pages on every push to `main`. It builds with `VITE_BASE=/<repo name>/` (the site lives under that sub-path) and `VITE_STATIC_SITE=1` (no local server, so Word upload is turned off).
 
 ### Adding or changing UI text
 

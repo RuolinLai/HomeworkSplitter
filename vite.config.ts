@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   root: 'web',
+  // GitHub Pages 的网址在子路径下（/HomeworkSplitter/），由部署流程设置 VITE_BASE
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
   server: {
     port: 5173,

@@ -4,6 +4,9 @@ import { getLang, tr } from './i18n';
 
 export const isDesktop = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
+/** 部署在 GitHub Pages 上的在线版：没有本地服务，不能转换 Word */
+export const isStaticSite = !isDesktop && import.meta.env.VITE_STATIC_SITE === '1';
+
 /** Word → PDF：桌面版直接在本机转换，网页版请求本地 Node 服务 */
 export async function convertWordToPdf(file: File): Promise<ArrayBuffer> {
   if (isDesktop) {
@@ -13,6 +16,14 @@ export async function convertWordToPdf(file: File): Promise<ArrayBuffer> {
     } catch (e) {
       throw new Error(String(e));
     }
+  }
+  if (isStaticSite) {
+    throw new Error(
+      tr(
+        '在线版不能转换 Word 文件。请先在 Word 里"另存为 PDF"，再上传 PDF；或者使用桌面版。',
+        "The online version can't convert Word files. Save the file as PDF in Word first, then upload the PDF — or use the desktop version.",
+      ),
+    );
   }
   const form = new FormData();
   form.append('file', file);
